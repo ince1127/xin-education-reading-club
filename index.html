@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心教育讀書會</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="description" content="心教育讀書會：由腦到心・分享　開放　互助　共好">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#EFF2EE; --surface:#FFFFFF; --sunk:#E4E9E3; --ink:#1D2521; --muted:#5A6760; --line:#CFD7CF;
+  --accent:#2C6955; --accent-ink:#FFFFFF; --accent-soft:#DBEAE2;
+  --warm:#9C6B16; --warm-soft:#F3E6C8; --danger:#A9423A; --danger-soft:#F5DCD8;
+  --f-display:"LXGW WenKai TC","Noto Serif TC","PMingLiU",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --r:12px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#131816; --surface:#1B221F; --sunk:#222A27; --ink:#E4EBE7; --muted:#9BA9A1; --line:#323E39;
+  --accent:#7DC3A7; --accent-ink:#0E1612; --accent-soft:#213730;
+  --warm:#E2B467; --warm-soft:#3A301E; --danger:#E88E83; --danger-soft:#3E2522; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.7}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 56px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--accent) 0%,#1f4c3e 100%);color:#fff;padding:44px 0 36px}
+@media (prefers-color-scheme: dark){.hero{background:linear-gradient(160deg,#1f4c3e 0%,#13201b 100%)}}
+.hero .wrap{padding-bottom:0}
+.hero h1{font-family:var(--f-display);font-size:clamp(32px,7vw,46px);margin:0;letter-spacing:.06em}
+.hero .motto{margin:6px 0 0;letter-spacing:.18em;opacity:.9;font-size:14.5px}
+.hero .meet{margin-top:22px;display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 18px;font-size:14.5px}
+.hero .meet b{font-weight:700}
+.hero .cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .cta a{display:inline-block;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:999px;font-size:15px}
+.hero .cta .pri{background:#fff;color:#1f4c3e}
+.hero .cta .sec{border:1px solid rgba(255,255,255,.6);color:#fff}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding-bottom:0}
+nav.tabs a{color:var(--muted);text-decoration:none;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent;font-size:14.5px}
+nav.tabs a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+main{display:flex;flex-direction:column;gap:18px;padding-top:20px}
+section.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;scroll-margin-top:56px}
+h2{font-family:var(--f-display);font-size:23px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mini{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}
+.pill.warm{background:var(--warm-soft);color:var(--warm)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
+.tbl{overflow-x:auto}
+.book{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--bg)}
+.book .t{font-family:var(--f-display);font-size:20px;font-weight:700;line-height:1.4}
+.quote{font-family:var(--f-display);font-size:17px;border-left:4px solid var(--warm);padding:4px 0 4px 14px;margin:10px 0 0;color:var(--ink)}
+/* upload */
+.up-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--muted)}
+input[type=text],input[type=password],select,textarea{font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drop{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:30px 16px;text-align:center;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop .ic{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+.drop .ic svg{width:28px;height:28px;stroke:var(--accent)}
+.drop b{font-size:16.5px;display:block}
+.files{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.files li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.files .ext{width:44px;height:44px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted);overflow:hidden}
+.files .ext img{width:44px;height:44px;object-fit:cover}
+.files .nm{font-size:14.5px;word-break:break-all;line-height:1.4}
+.bar{height:6px;border-radius:99px;background:var(--sunk);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.files .st{font-size:12.5px;color:var(--muted)}
+.files .st.ok{color:var(--accent);font-weight:700}
+.files .st.bad{color:var(--danger);font-weight:700}
+.x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 6px}
+.btn{font:inherit;font-size:15.5px;font-weight:700;border:0;background:var(--accent);color:var(--accent-ink);padding:12px 26px;border-radius:999px;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);font-weight:500;padding:8px 16px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.notice{border-radius:10px;padding:12px 14px;font-size:14.5px;background:var(--warm-soft)}
+.notice.ok{background:var(--accent-soft)}
+.done{display:none;text-align:center;padding:26px 10px}
+.done.show{display:block;animation:pop .35s ease}
+.done .ck{width:64px;height:64px;border-radius:50%;background:var(--accent);margin:0 auto 10px;display:grid;place-items:center}
+.done .ck svg{width:34px;height:34px;stroke:var(--accent-ink)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.mat{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.mat:last-child{border-bottom:0}
+.mat .ext{flex:0 0 40px;height:40px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:20px 10px;border:1px dashed var(--line);border-radius:10px;font-size:14px}
+footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>心教育讀書會</h1>
+    <p class="motto">由腦到心・分享　開放　互助　共好</p>
+    <div class="meet" id="meetLine"></div>
+    <div class="cta"><a class="pri" href="#upload">上傳我的資料</a><a class="sec" href="#materials">看大家的資料</a></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="頁面導覽"><div class="wrap">
+  <a href="#about">讀書會</a><a href="#books">我們讀的書</a><a href="#flow">聚會流程</a><a href="#upload">上傳資料</a><a href="#materials">資料區</a><a href="#rulers">選書五把尺</a>
+</div></nav>
+
+<div class="wrap">
+<main>
+
+  <section class="panel" id="about">
+    <h2>關於讀書會</h2>
+    <p class="sub" id="cycleSub"></p>
+    <p style="margin:0">一年聚會 4 次、每次 3 小時，一起精讀一本書。我們不只讀方法，更讀「心」：讀完能看見自己、連結彼此，再把一點點改變帶回教學現場與生活。</p>
+  </section>
+
+  <section class="panel" id="books">
+    <h2>我們讀的書</h2>
+    <p class="sub">讀完的書都收在這裡。</p>
+    <div class="grid2">
+      <article class="book">
+        <div class="row" style="justify-content:space-between"><div class="t">《擁有還是存在？》</div><span class="pill ok">已讀完</span></div>
+        <div class="mini">埃里希．佛洛姆</div>
+        <p class="quote">如果我「擁有」什麼，我就「是」什麼，那麼如果我失去了我所擁有的，我是誰？</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="flow">
+    <h2>聚會流程</h2>
+    <p class="sub">每次 3 小時，大致這樣進行。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>時間</th><th>環節</th><th>內容</th></tr></thead>
+      <tbody>
+        <tr><td>0:00–0:15</td><td>開場與靜心</td><td>靜心一分鐘，每人一句近況</td></tr>
+        <tr><td>0:15–1:45</td><td>章節導讀</td><td>每章 15–20 分鐘：重點、一段原文、一個提問</td></tr>
+        <tr><td>1:45–1:55</td><td>休息</td><td>—</td></tr>
+        <tr><td>1:55–2:40</td><td>深度對話</td><td>用心對話回應導讀提問</td></tr>
+        <tr><td>2:40–2:55</td><td>現場轉化</td><td>每人寫下一個帶回教學或生活的行動</td></tr>
+        <tr><td>2:55–3:00</td><td>收斂與預告</td><td>記錄精華、預告下次內容</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" id="upload">
+    <h2>上傳我的資料</h2>
+    <p class="sub">導讀講義、簡報、心得、照片都可以放。檔案會直接存進讀書會的雲端資料夾。</p>
+    <div id="notReady" class="notice" hidden>上傳功能還在設定中，主辦設定好之後就能使用。</div>
+
+    <form id="upForm" autocomplete="on" novalidate>
+      <div class="up-grid">
+        <label class="f">你的名字（必填）<input type="text" id="u_name" name="name" maxlength="30" required placeholder="例：映親"></label>
+        <label class="f">哪一次聚會<select id="u_meet"></select></label>
+        <label class="f">資料類型<select id="u_kind">
+          <option>導讀講義</option><option>簡報</option><option>心得分享</option><option>照片</option><option>延伸資料</option><option>其他</option>
+        </select></label>
+        <label class="f">讀書會通關密語（必填）<input type="password" id="u_code" required autocomplete="off" placeholder="主辦在群組公布的密語"></label>
+      </div>
+      <label class="f" style="margin-top:12px">簡短說明（選填）<textarea id="u_note" maxlength="500" placeholder="例：第三章導讀，含兩個討論提問"></textarea></label>
+
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="選擇或拖放檔案">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+        <b>把檔案拖到這裡，或點一下選擇</b>
+        <span class="mini" id="limitTxt"></span>
+        <input type="file" id="u_file" multiple hidden>
+      </div>
+      <ul class="files" id="fileList"></ul>
+
+      <div class="row" style="margin-top:16px;justify-content:space-between">
+        <span class="mini" id="sumTxt"></span>
+        <button class="btn" id="sendBtn" type="submit" disabled>開始上傳</button>
+      </div>
+      <div id="formMsg" class="notice" style="margin-top:12px" hidden></div>
+    </form>
+
+    <div class="done" id="done">
+      <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h2>上傳完成，謝謝你的分享！</h2>
+      <p class="sub" id="doneTxt"></p>
+      <button class="btn ghost" id="againBtn" type="button">再上傳其他檔案</button>
+    </div>
+  </section>
+
+  <section class="panel" id="materials">
+    <div class="row" style="justify-content:space-between"><h2>大家上傳的資料</h2><button class="btn ghost" id="loadBtn" type="button">輸入密語後載入</button></div>
+    <p class="sub">需要讀書會通關密語才能看到清單；點開檔案時，Google 雲端硬碟會依主辦的分享設定決定能不能開。</p>
+    <div id="matList"><div class="empty">在上方「通關密語」欄位填好密語，再按「輸入密語後載入」。</div></div>
+  </section>
+
+  <section class="panel" id="rulers">
+    <h2>選書五把尺</h2>
+    <p class="sub">推薦、投票、拍板都用這五把尺。每把 1–3 分，滿分 15。硬性門檻：中文版、目前買得到。</p>
+    <div class="tbl"><table><tbody>
+      <tr><td>1</td><td><b>由腦到心</b></td><td>關注內在、心性與動機，而不只是方法技巧</td></tr>
+      <tr><td>2</td><td><b>自我覺察</b></td><td>讀完能反觀自己、促成改變自己</td></tr>
+      <tr><td>3</td><td><b>關係連結</b></td><td>談到與自己、他人或大自然的連結</td></tr>
+      <tr><td>4</td><td><b>利他共好</b></td><td>帶出分享、互助、全贏的精神</td></tr>
+      <tr><td>5</td><td><b>現場轉化</b></td><td>能帶回教學現場或日常生活實踐</td></tr>
+    </tbody></table></div>
+  </section>
+
+</main>
+<footer>心教育讀書會・由腦到心</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+const C=Object.assign({UPLOAD_URL:"",cycleName:"",nextMeeting:{},meetings:[],maxMB:20},window.SITE_CONFIG||{});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD='日一二三四五六';
+const fmt=d=>{const t=new Date(d+'T00:00');return isNaN(t)?d:`${t.getFullYear()}/${t.getMonth()+1}/${t.getDate()}（${WD[t.getDay()]}）`};
+const ready=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(C.UPLOAD_URL.trim());
+const MAX=C.maxMB*1024*1024;
+const BLOCK=/\.(exe|bat|cmd|com|msi|scr|js|vbs|ps1|sh|apk|jar|dll|html?|svg)$/i;
+
+/* 頁首資訊 */
+const nm=C.nextMeeting||{};
+$('#meetLine').innerHTML=nm.date?`<span>下次聚會</span><b>${esc(fmt(nm.date))}</b><span>${esc(nm.time||'')}</span><span>${esc(nm.place||'')}</span>`:'<span>聚會日期另行公布</span>';
+$('#cycleSub').textContent=(C.cycleName?C.cycleName+'・':'')+'心教育發展協會';
+$('#u_meet').innerHTML=(C.meetings.length?C.meetings:[nm.date||'']).map(d=>`<option value="${esc(d)}">${esc(d?fmt(d)+' 聚會':'不指定')}</option>`).join('')+'<option value="其他">其他／不指定</option>';
+$('#limitTxt').textContent=`可一次選多個檔案・單檔 ${C.maxMB}MB 以內・PDF、Word、PPT、圖片、影片都可以`;
+if(!ready){$('#notReady').hidden=false}
+
+/* 記住名字 */
+try{$('#u_name').value=localStorage.getItem('xin_name')||''}catch(e){}
+
+/* 檔案清單 */
+let queue=[];
+const drop=$('#drop'),input=$('#u_file');
+const extOf=f=>(f.name.split('.').pop()||'').toUpperCase().slice(0,4);
+function addFiles(list){
+  for(const f of list){
+    if(queue.some(q=>q.file.name===f.name&&q.file.size===f.size))continue;
+    let err='';
+    if(f.size>MAX)err=`超過 ${C.maxMB}MB，請壓縮或改傳雲端連結`;
+    else if(BLOCK.test(f.name))err='這種檔案不能上傳';
+    else if(f.size===0)err='這是空檔案';
+    queue.push({file:f,err,state:err?'bad':'wait',pct:0});
+  }
+  renderList();
+}
+function renderList(){
+  $('#fileList').innerHTML=queue.map((q,i)=>{
+    const img=/^image\//.test(q.file.type)?URL.createObjectURL(q.file):'';
+    const st=q.err?`<span class="st bad">${esc(q.err)}</span>`:q.state==='ok'?'<span class="st ok">已上傳 ✓</span>':q.state==='up'?`<span class="st">上傳中 ${q.pct}%</span>`:`<span class="st">${(q.file.size/1048576).toFixed(1)} MB・等待上傳</span>`;
+    return `<li><div class="ext">${img?`<img alt="" src="${img}">`:esc(extOf(q.file)||'檔案')}</div>
+      <div><div class="nm">${esc(q.file.name)}</div>${st}<div class="bar"><i style="width:${q.state==='ok'?100:q.pct}%"></i></div></div>
+      ${q.state==='up'||q.state==='ok'?'<span></span>':`<button class="x" type="button" data-i="${i}" aria-label="移除 ${esc(q.file.name)}">×</button>`}</li>`}).join('');
+  const good=queue.filter(q=>q.state==='wait');
+  $('#sumTxt').textContent=queue.length?`已選 ${queue.length} 個檔案${good.length!==queue.length?`，其中 ${good.length} 個可以上傳`:''}`:'';
+  $('#sendBtn').disabled=!good.length||busy||!ready;
+}
+$('#fileList').addEventListener('click',e=>{const b=e.target.closest('.x');if(b){queue.splice(+b.dataset.i,1);renderList()}});
+drop.addEventListener('click',()=>input.click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});
+input.addEventListener('change',()=>{addFiles(input.files);input.value=''});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+
+/* 上傳 */
+let busy=false;
+function msg(t,ok){const m=$('#formMsg');m.hidden=!t;m.textContent=t||'';m.className='notice'+(ok?' ok':'')}
+function toB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(new Error('讀不到這個檔案'));r.readAsDataURL(file)})}
+function post(payload,onPct){return new Promise((res,rej)=>{
+  const x=new XMLHttpRequest();x.open('POST',C.UPLOAD_URL.trim());
+  x.setRequestHeader('Content-Type','text/plain;charset=utf-8'); // 純文字送出，避免跨網域預檢
+  x.upload.onprogress=e=>{if(e.lengthComputable)onPct(Math.min(97,Math.round(e.loaded/e.total*100)))};
+  x.onload=()=>{try{const r=JSON.parse(x.responseText);r.ok?res(r):rej(new Error(r.error||'上傳失敗'))}catch(e){rej(new Error('伺服器回應看不懂，請主辦檢查 Apps Script 部署'))}};
+  x.onerror=()=>rej(new Error('連線失敗，請檢查網路後再試'));
+  x.ontimeout=()=>rej(new Error('上傳太久，請換小一點的檔案'));x.timeout=300000;
+  x.send(JSON.stringify(payload))})}
+$('#upForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const name=$('#u_name').value.trim(),code=$('#u_code').value.trim();
+  if(!name){msg('請填你的名字');$('#u_name').focus();return}
+  if(!code){msg('請填讀書會通關密語');$('#u_code').focus();return}
+  try{localStorage.setItem('xin_name',name)}catch(e){}
+  msg('');busy=true;renderList();
+  let okN=0,failN=0;
+  for(const q of queue.filter(q=>q.state==='wait')){
+    q.state='up';q.pct=1;renderList();
+    try{
+      const data=await toB64(q.file);
+      await post({passcode:code,name,meeting:$('#u_meet').value,kind:$('#u_kind').value,note:$('#u_note').value.trim(),
+        fileName:q.file.name,mimeType:q.file.type||'application/octet-stream',data},p=>{q.pct=p;renderList()});
+      q.state='ok';q.pct=100;okN++;
+    }catch(err){q.state='bad';q.err=err.message;failN++;if(/密語/.test(err.message)){renderList();break}}
+    renderList();
+  }
+  busy=false;renderList();
+  if(okN&&!failN){$('#upForm').hidden=true;$('#done').classList.add('show');$('#doneTxt').textContent=`${name}，你上傳了 ${okN} 個檔案，已經存進讀書會的雲端資料夾。`;loadList(true)}
+  else if(okN)msg(`成功 ${okN} 個，失敗 ${failN} 個。失敗的檔案看上面的紅字說明。`);
+  else if(failN)msg('上傳沒有成功，請看檔案下方的紅字說明。');
+});
+$('#againBtn').addEventListener('click',()=>{queue=[];$('#u_note').value='';renderList();$('#done').classList.remove('show');$('#upForm').hidden=false});
+
+/* 資料區 */
+async function loadList(quiet){
+  const code=$('#u_code').value.trim();
+  if(!ready){$('#matList').innerHTML='<div class="empty">資料區還在設定中。</div>';return}
+  if(!code){if(!quiet){$('#matList').innerHTML='<div class="empty">請先在「上傳我的資料」填讀書會通關密語。</div>';$('#u_code').focus()}return}
+  $('#matList').innerHTML='<div class="empty">載入中…</div>';
+  try{
+    const r=await fetch(C.UPLOAD_URL.trim()+'?action=list&passcode='+encodeURIComponent(code)).then(x=>x.json());
+    if(!r.ok)throw new Error(r.error||'載入失敗');
+    if(!r.files.length){$('#matList').innerHTML='<div class="empty">還沒有人上傳，當第一個分享的人吧！</div>';return}
+    $('#matList').innerHTML=r.files.map(f=>`<div class="mat"><div class="ext">${esc((f.fileName.split('.').pop()||'').toUpperCase().slice(0,4))}</div>
+      <div style="min-width:0;flex:1"><div class="row" style="gap:6px"><b style="word-break:break-all">${esc(f.fileName)}</b>${f.kind?`<span class="pill">${esc(f.kind)}</span>`:''}</div>
+      <div class="mini">${esc(f.name||'')}${f.meeting&&f.meeting!=='其他'?`・${esc(fmt(f.meeting))} 聚會`:''}・${esc(new Date(f.at).toLocaleDateString('zh-TW'))}</div>
+      ${f.note?`<div style="font-size:14px;white-space:pre-wrap">${esc(f.note)}</div>`:''}
+      ${f.url?`<a class="mini" href="${esc(f.url)}" target="_blank" rel="noopener">開啟檔案 ↗</a>`:''}</div></div>`).join('');
+  }catch(err){$('#matList').innerHTML=`<div class="empty">${esc(err.message)}</div>`}
+}
+$('#loadBtn').addEventListener('click',()=>loadList(false));
+renderList();
+})();
+</script>
+</body>
+</html>
