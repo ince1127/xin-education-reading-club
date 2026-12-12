@@ -286,14 +286,38 @@ let busy=false;
 function msg(t,ok){const m=$('#formMsg');m.hidden=!t;m.textContent=t||'';m.className='notice'+(ok?' ok':'')}
 function toB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(new Error('讀不到這個檔案'));r.readAsDataURL(file)})}
 function post(payload,onPct){
-  /* 用最單純的 POST（純文字、不掛上傳進度監聽），避免瀏覽器先送跨網域預檢被 Google 擋下 */
+  /* 先用單純 POST；若瀏覽器擋下（連線失敗），自動改用隱藏表單送出，再到清單確認檔案到了 */
   let p=5;onPct(p);
   const t=setInterval(()=>{p=Math.min(92,p+Math.max(1,Math.round((92-p)/8)));onPct(p)},400);
   return fetch(C.UPLOAD_URL.trim(),{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'})
     .then(r=>r.text())
     .then(txt=>{let r;try{r=JSON.parse(txt)}catch(e){throw new Error('伺服器回應看不懂，請主辦檢查 Apps Script 部署')}if(!r.ok)throw new Error(r.error||'上傳失敗');return r},
-          e=>{throw /伺服器|上傳/.test(e.message)?e:new Error('連線失敗，請檢查網路後再試')})
+          ()=>formPost(payload))
     .finally(()=>clearInterval(t));
+}
+function formPost(payload){
+  const start=Date.now()-120000;
+  return new Promise((res,rej)=>{
+    const id='up_'+Date.now();
+    const ifr=document.createElement('iframe');ifr.name=id;ifr.hidden=true;
+    const f=document.createElement('form');f.method='POST';f.action=C.UPLOAD_URL.trim();f.target=id;f.hidden=true;
+    f.enctype='application/x-www-form-urlencoded';f.acceptCharset='UTF-8';
+    const inp=document.createElement('input');inp.type='hidden';inp.name='payload';inp.value=JSON.stringify(payload);
+    f.appendChild(inp);document.body.append(ifr,f);f.submit();
+    let tries=0;
+    const check=async()=>{
+      tries++;
+      try{
+        const r=await fetch(C.UPLOAD_URL.trim()+'?action=list&name='+encodeURIComponent(payload.name)+'&passcode='+encodeURIComponent(payload.passcode)).then(x=>x.json());
+        if(!r.ok){cleanup();rej(new Error(r.error||'上傳失敗'));return}
+        if(r.files.some(x=>x.fileName===payload.fileName&&x.name===payload.name&&new Date(x.at).getTime()>=start)){cleanup();res({ok:true});return}
+      }catch(e){}
+      if(tries>=30){cleanup();rej(new Error('連線失敗，請檢查網路後再試'));return}
+      setTimeout(check,3000);
+    };
+    const cleanup=()=>{ifr.remove();f.remove()};
+    setTimeout(check,3000);
+  });
 }
 $('#upForm').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
