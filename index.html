@@ -155,17 +155,17 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
 
   <section class="panel" id="upload">
     <h2>上傳我的資料</h2>
-    <p class="sub">導讀講義、簡報、心得、照片都可以放。檔案會直接存進讀書會的雲端資料夾。</p>
+    <p class="sub">導讀講義、簡報、心得、照片都可以放。選你的名字、輸入個人上傳碼，檔案會存進你在讀書會雲端的專屬資料夾。</p>
     <div id="notReady" class="notice" hidden>上傳功能還在設定中，主辦設定好之後就能使用。</div>
 
     <form id="upForm" autocomplete="on" novalidate>
       <div class="up-grid">
-        <label class="f">你的名字（必填）<input type="text" id="u_name" name="name" maxlength="30" required placeholder="例：映親"></label>
+        <label class="f">你是誰（必選）<select id="u_name" required><option value="">載入成員名單中…</option></select></label>
         <label class="f">哪一次聚會<select id="u_meet"></select></label>
         <label class="f">資料類型<select id="u_kind">
           <option>導讀講義</option><option>簡報</option><option>心得分享</option><option>照片</option><option>延伸資料</option><option>其他</option>
         </select></label>
-        <label class="f">讀書會通關密語（必填）<input type="password" id="u_code" required autocomplete="off" placeholder="主辦在群組公布的密語"></label>
+        <label class="f">你的個人上傳碼（必填）<input type="password" id="u_code" required autocomplete="off" inputmode="numeric" placeholder="主辦私下給你的 6 位數字"></label>
       </div>
       <label class="f" style="margin-top:12px">簡短說明（選填）<textarea id="u_note" maxlength="500" placeholder="例：第三章導讀，含兩個討論提問"></textarea></label>
 
@@ -193,9 +193,9 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
   </section>
 
   <section class="panel" id="materials">
-    <div class="row" style="justify-content:space-between"><h2>大家上傳的資料</h2><button class="btn ghost" id="loadBtn" type="button">輸入密語後載入</button></div>
-    <p class="sub">需要讀書會通關密語才能看到清單；點開檔案時，Google 雲端硬碟會依主辦的分享設定決定能不能開。</p>
-    <div id="matList"><div class="empty">在上方「通關密語」欄位填好密語，再按「輸入密語後載入」。</div></div>
+    <div class="row" style="justify-content:space-between"><h2>大家上傳的資料</h2><button class="btn ghost" id="loadBtn" type="button">輸入上傳碼後載入</button></div>
+    <p class="sub">選好名字、輸入個人上傳碼才能看到清單；點開檔案時，Google 雲端硬碟會依主辦的分享設定決定能不能開。</p>
+    <div id="matList"><div class="empty">在上方選好你的名字、填好個人上傳碼，再按「輸入上傳碼後載入」。</div></div>
   </section>
 
   <section class="panel" id="rulers">
@@ -235,7 +235,17 @@ $('#limitTxt').textContent=`可一次選多個檔案・單檔 ${C.maxMB}MB 以�
 if(!ready){$('#notReady').hidden=false}
 
 /* 記住名字 */
-try{$('#u_name').value=localStorage.getItem('xin_name')||''}catch(e){}
+/* 成員名單從 Apps Script 讀取，名字和上傳碼都不放在 GitHub */
+let saved='';try{saved=localStorage.getItem('xin_name')||''}catch(e){}
+async function loadMembers(){
+  const sel=$('#u_name');
+  if(!ready){sel.innerHTML='<option value="">上傳功能設定中</option>';return}
+  try{const r=await fetch(C.UPLOAD_URL.trim()+'?action=members').then(x=>x.json());
+    if(!r.ok)throw new Error(r.error);
+    sel.innerHTML='<option value="">請選你的名字</option>'+r.members.map(n=>`<option ${n===saved?'selected':''}>${esc(n)}</option>`).join('');
+  }catch(e){sel.innerHTML='<option value="">名單載入失敗，請重新整理</option>'}
+}
+loadMembers();
 
 /* 檔案清單 */
 let queue=[];
@@ -286,8 +296,8 @@ function post(payload,onPct){return new Promise((res,rej)=>{
 $('#upForm').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   const name=$('#u_name').value.trim(),code=$('#u_code').value.trim();
-  if(!name){msg('請填你的名字');$('#u_name').focus();return}
-  if(!code){msg('請填讀書會通關密語');$('#u_code').focus();return}
+  if(!name){msg('請選你的名字');$('#u_name').focus();return}
+  if(!code){msg('請填你的個人上傳碼');$('#u_code').focus();return}
   try{localStorage.setItem('xin_name',name)}catch(e){}
   msg('');busy=true;renderList();
   let okN=0,failN=0;
@@ -298,11 +308,11 @@ $('#upForm').addEventListener('submit',async e=>{
       await post({passcode:code,name,meeting:$('#u_meet').value,kind:$('#u_kind').value,note:$('#u_note').value.trim(),
         fileName:q.file.name,mimeType:q.file.type||'application/octet-stream',data},p=>{q.pct=p;renderList()});
       q.state='ok';q.pct=100;okN++;
-    }catch(err){q.state='bad';q.err=err.message;failN++;if(/密語/.test(err.message)){renderList();break}}
+    }catch(err){q.state='bad';q.err=err.message;failN++;if(/上傳碼/.test(err.message)){renderList();break}}
     renderList();
   }
   busy=false;renderList();
-  if(okN&&!failN){$('#upForm').hidden=true;$('#done').classList.add('show');$('#doneTxt').textContent=`${name}，你上傳了 ${okN} 個檔案，已經存進讀書會的雲端資料夾。`;loadList(true)}
+  if(okN&&!failN){$('#upForm').hidden=true;$('#done').classList.add('show');$('#doneTxt').textContent=`${name}，你上傳了 ${okN} 個檔案，已經存進你的專屬資料夾。`;loadList(true)}
   else if(okN)msg(`成功 ${okN} 個，失敗 ${failN} 個。失敗的檔案看上面的紅字說明。`);
   else if(failN)msg('上傳沒有成功，請看檔案下方的紅字說明。');
 });
@@ -310,12 +320,12 @@ $('#againBtn').addEventListener('click',()=>{queue=[];$('#u_note').value='';rend
 
 /* 資料區 */
 async function loadList(quiet){
-  const code=$('#u_code').value.trim();
+  const code=$('#u_code').value.trim(),who=$('#u_name').value;
   if(!ready){$('#matList').innerHTML='<div class="empty">資料區還在設定中。</div>';return}
-  if(!code){if(!quiet){$('#matList').innerHTML='<div class="empty">請先在「上傳我的資料」填讀書會通關密語。</div>';$('#u_code').focus()}return}
+  if(!code){if(!quiet){$('#matList').innerHTML='<div class="empty">請先在「上傳我的資料」選名字並填個人上傳碼。</div>';$('#u_code').focus()}return}
   $('#matList').innerHTML='<div class="empty">載入中…</div>';
   try{
-    const r=await fetch(C.UPLOAD_URL.trim()+'?action=list&passcode='+encodeURIComponent(code)).then(x=>x.json());
+    const r=await fetch(C.UPLOAD_URL.trim()+'?action=list&name='+encodeURIComponent(who)+'&passcode='+encodeURIComponent(code)).then(x=>x.json());
     if(!r.ok)throw new Error(r.error||'載入失敗');
     if(!r.files.length){$('#matList').innerHTML='<div class="empty">還沒有人上傳，當第一個分享的人吧！</div>';return}
     $('#matList').innerHTML=r.files.map(f=>`<div class="mat"><div class="ext">${esc((f.fileName.split('.').pop()||'').toUpperCase().slice(0,4))}</div>
