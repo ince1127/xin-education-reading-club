@@ -5,7 +5,7 @@
    ========================================================= */
 window.SITE_CONFIG = {
   // ① 貼上 Apps Script 網頁應用程式網址（留空時，上傳區會顯示「尚未設定」）
-  UPLOAD_URL: "",
+  UPLOAD_URL: "https://script.google.com/macros/s/AKfycbxVmrQlS6u1N7pcL8trgvwVNQwxSvp_uw8L2mfAtKSbHKxSwuMCT2miANHVRdv4o15iAw/exec",
 
   // ② 本期資訊（想改文字直接改這裡）
   cycleName: "115年度",
