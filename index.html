@@ -285,14 +285,16 @@ drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 let busy=false;
 function msg(t,ok){const m=$('#formMsg');m.hidden=!t;m.textContent=t||'';m.className='notice'+(ok?' ok':'')}
 function toB64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(new Error('讀不到這個檔案'));r.readAsDataURL(file)})}
-function post(payload,onPct){return new Promise((res,rej)=>{
-  const x=new XMLHttpRequest();x.open('POST',C.UPLOAD_URL.trim());
-  x.setRequestHeader('Content-Type','text/plain;charset=utf-8'); // 純文字送出，避免跨網域預檢
-  x.upload.onprogress=e=>{if(e.lengthComputable)onPct(Math.min(97,Math.round(e.loaded/e.total*100)))};
-  x.onload=()=>{try{const r=JSON.parse(x.responseText);r.ok?res(r):rej(new Error(r.error||'上傳失敗'))}catch(e){rej(new Error('伺服器回應看不懂，請主辦檢查 Apps Script 部署'))}};
-  x.onerror=()=>rej(new Error('連線失敗，請檢查網路後再試'));
-  x.ontimeout=()=>rej(new Error('上傳太久，請換小一點的檔案'));x.timeout=300000;
-  x.send(JSON.stringify(payload))})}
+function post(payload,onPct){
+  /* 用最單純的 POST（純文字、不掛上傳進度監聽），避免瀏覽器先送跨網域預檢被 Google 擋下 */
+  let p=5;onPct(p);
+  const t=setInterval(()=>{p=Math.min(92,p+Math.max(1,Math.round((92-p)/8)));onPct(p)},400);
+  return fetch(C.UPLOAD_URL.trim(),{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain;charset=utf-8'},redirect:'follow'})
+    .then(r=>r.text())
+    .then(txt=>{let r;try{r=JSON.parse(txt)}catch(e){throw new Error('伺服器回應看不懂，請主辦檢查 Apps Script 部署')}if(!r.ok)throw new Error(r.error||'上傳失敗');return r},
+          e=>{throw /伺服器|上傳/.test(e.message)?e:new Error('連線失敗，請檢查網路後再試')})
+    .finally(()=>clearInterval(t));
+}
 $('#upForm').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   const name=$('#u_name').value.trim(),code=$('#u_code').value.trim();
