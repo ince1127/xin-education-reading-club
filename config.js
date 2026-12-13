@@ -9,10 +9,10 @@ window.SITE_CONFIG = {
 
   // ② 本期資訊（想改文字直接改這裡）
   cycleName: "115年度",
-  nextMeeting: { date: "2026-12-13", time: "09:00–12:00", place: "地點另行通知" },
+  nextMeeting: { date: "2027-01-09", time: "09:00–12:00", place: "教專中心" },
 
   // ③ 上傳時可選的聚會日期（新增聚會就加一行）
-  meetings: ["2026-12-13", "2026-10-17"],
+  meetings: ["2027-01-09", "2026-12-13", "2026-10-17"],
 
   // ④ 單檔大小上限（MB），要和 Apps Script 的 MAX_MB 一致
   maxMB: 20
