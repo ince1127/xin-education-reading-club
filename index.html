@@ -103,6 +103,8 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
 .grp{font-family:var(--f-display);font-size:18px;margin:16px 0 2px;color:var(--accent)}
 .foot-btn{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:6px}
 #admin input[type=date]{font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.asg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.asg .x{justify-self:end;align-self:end}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -133,6 +135,12 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
     <h2>關於讀書會</h2>
     <p class="sub" id="cycleSub"></p>
     <p style="margin:0">一年聚會 4 次、每次 3 小時，一起精讀一本書。我們不只讀方法，更讀「心」：讀完能看見自己、連結彼此，再把一點點改變帶回教學現場與生活。</p>
+  </section>
+
+  <section class="panel" id="duty" hidden>
+    <h2>導讀分工</h2>
+    <p class="sub">每位夥伴負責的章節，聚會前把講義上傳到下面的「上傳我的資料」。</p>
+    <div id="dutyList"></div>
   </section>
 
   <section class="panel" id="books">
@@ -223,6 +231,10 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
         <label class="f">下一本共讀（今天投票選出的書）<select id="ad_next"></select></label>
       </div>
       <label class="f" style="margin-top:12px">下一本的一句介紹（選填）<input type="text" id="ad_nextnote" maxlength="300"></label>
+      <h3 style="margin:18px 0 6px">導讀分工</h3>
+      <p class="sub" style="margin:0">先在上面書目清單加好書，再新增分工。</p>
+      <div id="ad_asg"></div>
+      <button class="btn ghost" id="ad_addAsg" type="button" style="margin-top:8px">＋ 新增一筆分工</button>
       <h3 style="margin:18px 0 6px">下次聚會</h3>
       <div class="up-grid">
         <label class="f">日期<input type="date" id="ad_date"></label>
@@ -427,6 +439,12 @@ function renderSite(){
     sel.innerHTML=books.map(b=>`<option value="${esc(b.title)}">《${esc(b.title)}》</option>`).join('')+'<option value="">不屬於任何一本書</option>';
     sel.value=books.some(b=>b.title===keep)&&keep!==books[0].title?keep:(SITE.currentBook||books[0].title);
   }
+  const as=(SITE.assignments||[]).filter(x=>x.book===SITE.currentBook||x.book===SITE.nextBook);
+  $('#duty').hidden=!as.length;
+  const bk=[SITE.currentBook,SITE.nextBook].filter(Boolean).filter((b,i,a)=>a.indexOf(b)===i);
+  $('#dutyList').innerHTML=bk.map(b=>{const rows=as.filter(x=>x.book===b).sort((x,y)=>(x.date||'9').localeCompare(y.date||'9'));
+    return rows.length?`<div class="grp">《${esc(b)}》${b===SITE.nextBook&&b!==SITE.currentBook?'<span class="mini">　下一本</span>':''}</div>
+    <div class="tbl"><table><thead><tr><th>聚會日期</th><th>章節</th><th>負責</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.date?esc(fmt(x.date)):'未定'}</td><td>${esc(x.chapter)}</td><td>${x.member?esc(x.member):'<span class="pill">待安排</span>'}</td></tr>`).join('')}</tbody></table></div>`:''}).join('');
   const ms=$('#u_meet');
   if(m.date&&![...ms.options].some(o=>o.value===m.date)){const o=document.createElement('option');o.value=m.date;o.textContent=fmt(m.date)+' 聚會';ms.prepend(o);ms.value=m.date}
 }
@@ -456,7 +474,24 @@ function fillEditor(st){
   $('#ad_nextnote').value=st.nextBookNote||'';
   const m=st.nextMeeting||{};$('#ad_date').value=m.date||'';$('#ad_time').value=m.time||'';$('#ad_place').value=m.place||'';
   $('#ad_notices').value=(st.notices||[]).map(n=>n.text).join('\n');
+  fillAsg(st.assignments||[]);
 }
+let MEMBERS_LIST=[];
+const MEMBERS_P=ready?fetch(C.UPLOAD_URL.trim()+'?action=members').then(x=>x.json()).then(r=>{if(r.ok)MEMBERS_LIST=r.members}).catch(()=>{}):Promise.resolve();
+function asgRow(x){
+  const bs=parseBooks(),d=document.createElement('div');d.className='asg';
+  d.innerHTML=`<label class="f">書<select class="a_book">${bs.map(b=>`<option value="${esc(b.title)}" ${b.title===x.book?'selected':''}>《${esc(b.title)}》</option>`).join('')}</select></label>
+    <label class="f">章節<input type="text" class="a_ch" maxlength="60" placeholder="例：第三章 存在的模式" value="${esc(x.chapter||'')}"></label>
+    <label class="f">負責成員<select class="a_mem"><option value="">（待安排）</option>${MEMBERS_LIST.map(n=>`<option ${n===x.member?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+    <label class="f">聚會日期（選填）<input type="date" class="a_date" value="${esc(x.date||'')}"></label>
+    <span></span><button class="x" type="button" aria-label="刪除這筆分工">刪除 ×</button>`;
+  if(!x.book){const sb=d.querySelector('.a_book');sb.value=$('#ad_cur').value||$('#ad_next').value||(bs[0]&&bs[0].title)||''}
+  d.querySelector('.x').addEventListener('click',()=>d.remove());
+  return d;
+}
+function fillAsg(list){const box=$('#ad_asg');box.innerHTML='';(list||[]).forEach(x=>box.appendChild(asgRow(x)))}
+function readAsg(){return [...document.querySelectorAll('#ad_asg .asg')].map(d=>({book:d.querySelector('.a_book').value,chapter:d.querySelector('.a_ch').value.trim(),member:d.querySelector('.a_mem').value,date:d.querySelector('.a_date').value})).filter(x=>x.book&&x.chapter)}
+$('#ad_addAsg').addEventListener('click',()=>{if(!parseBooks().length){adMsg('請先在書目清單加書');return}const r=asgRow({});$('#ad_asg').appendChild(r);r.querySelector('.a_ch').focus()});
 $('#ad_books').addEventListener('input',()=>fillSelects());
 $('#adOpen').addEventListener('click',()=>{const a=$('#admin');a.hidden=false;a.scrollIntoView();
   let pw='';try{pw=sessionStorage.getItem('xin_admin')||''}catch(e){}if(pw){$('#ad_pw').value=pw;login()}else $('#ad_pw').focus()});
@@ -465,6 +500,7 @@ async function login(){
   const pw=$('#ad_pw').value;if(!pw){adMsg('請輸入管理密碼');return}
   adMsg('登入中…',true);
   try{const r=await api({action:'admin_login',password:pw});try{sessionStorage.setItem('xin_admin',pw)}catch(e){}
+    await MEMBERS_P;
     fillEditor(r.site||{});$('#adLogin').hidden=true;$('#adEdit').hidden=false;adMsg('')}
   catch(e){try{sessionStorage.removeItem('xin_admin')}catch(_){}adMsg(/fetch|network/i.test(e.message)?'連線失敗，請檢查網路後再試':e.message)}
 }
@@ -476,6 +512,7 @@ $('#ad_save').addEventListener('click',async()=>{
   const old=new Map((SITE.notices||[]).map(n=>[n.text,n.at]));
   const data={books:parseBooks(),currentBook:$('#ad_cur').value,nextBook:$('#ad_next').value,nextBookNote:$('#ad_nextnote').value.trim(),
     nextMeeting:{date:$('#ad_date').value,time:$('#ad_time').value.trim(),place:$('#ad_place').value.trim()},
+    assignments:readAsg(),
     notices:$('#ad_notices').value.split('\n').map(t=>t.trim()).filter(Boolean).slice(0,10).map(t=>({text:t,at:old.get(t)||new Date().toISOString()}))};
   try{const r=await api({action:'admin_save',password:$('#ad_pw').value,data});SITE=r.site||{};renderSite();fillEditor(SITE);adMsg('已儲存，成員重新整理網站就會看到。',true)}
   catch(e){adMsg(/fetch|network/i.test(e.message)?'連線失敗，請檢查網路後再試':e.message)}
