@@ -285,6 +285,10 @@ details.rf summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:
       <p class="sub" style="margin:0">先在上面書目清單加好書，再新增分工。</p>
       <div id="ad_asg"></div>
       <button class="btn ghost" id="ad_addAsg" type="button" style="margin-top:8px">＋ 新增一筆分工</button>
+      <div id="memBox" hidden><h3 style="margin:18px 0 6px">成員名單</h3>
+      <p class="sub" style="margin:0">一列一位：名字＋個人上傳碼（至少 4 個字）。新成員按「＋ 新增成員」；按 × 移除就停用這位成員，他上傳過的檔案仍留在雲端。改完按最下面「儲存」，再把上傳碼私下告訴成員。</p>
+      <div id="ad_mem"></div>
+      <button class="btn ghost" id="ad_addMem" type="button" style="margin-top:8px">＋ 新增成員</button></div>
       <h3 style="margin:18px 0 6px">下次聚會</h3>
       <div class="up-grid">
         <label class="f">日期<input type="date" id="ad_date"></label>
@@ -595,6 +599,16 @@ function asgRow(x){
   d.querySelector('.x').addEventListener('click',()=>d.remove());
   return d;
 }
+function memRow(x){const d=document.createElement('div');d.className='asg mem';
+  d.innerHTML=`<label class="f">名字<input type="text" class="m_name" maxlength="20" value="${esc(x.name||'')}"></label><label class="f">個人上傳碼<input type="text" class="m_code" maxlength="30" autocomplete="off" value="${esc(x.code||'')}"></label><span></span><button class="btn ghost x" type="button" aria-label="移除這位成員">× 移除</button>`;
+  d.querySelector('.x').addEventListener('click',()=>d.remove());return d}
+let MEM_LOADED=false;
+function fillMem(list){const box=$('#ad_mem');box.innerHTML='';(list||[]).forEach(x=>box.appendChild(memRow(x)))}
+function readMem(){return [...document.querySelectorAll('#ad_mem .mem')].map(d=>({name:d.querySelector('.m_name').value.trim(),code:d.querySelector('.m_code').value.trim()})).filter(x=>x.name||x.code)}
+$('#ad_addMem').addEventListener('click',()=>{const r=memRow({});$('#ad_mem').appendChild(r);r.querySelector('.m_name').focus()});
+async function refreshMembers(names){MEMBERS_LIST=names;const keep=$('#u_name').value;
+  $('#u_name').innerHTML='<option value="">請選你的名字</option>'+names.map(n=>`<option ${n===keep?'selected':''}>${esc(n)}</option>`).join('');
+  document.querySelectorAll('.w_name').forEach(sel=>{const k=sel.value;sel.innerHTML='<option value="">選你的名字</option>'+names.map(n=>`<option ${n===k?'selected':''}>${esc(n)}</option>`).join('')})}
 function fillAsg(list){const box=$('#ad_asg');box.innerHTML='';(list||[]).forEach(x=>box.appendChild(asgRow(x)))}
 function readAsg(){return [...document.querySelectorAll('#ad_asg .asg')].map(d=>({book:d.querySelector('.a_book').value,chapter:d.querySelector('.a_ch').value.trim(),member:d.querySelector('.a_mem').value,date:d.querySelector('.a_date').value})).filter(x=>x.book&&x.chapter)}
 $('#ad_addAsg').addEventListener('click',()=>{if(!parseBooks().length){adMsg('請先在書目清單加書');return}const r=asgRow({});$('#ad_asg').appendChild(r);r.querySelector('.a_ch').focus()});
@@ -607,7 +621,7 @@ async function login(){
   adMsg('登入中…',true);
   try{const r=await api({action:'admin_login',password:pw});try{sessionStorage.setItem('xin_admin',pw)}catch(e){}
     await MEMBERS_P;
-    fillEditor(r.site||{});$('#adLogin').hidden=true;$('#adEdit').hidden=false;adMsg('')}
+    fillEditor(r.site||{});MEM_LOADED=Array.isArray(r.members);$('#memBox').hidden=!MEM_LOADED;fillMem(r.members||[]);$('#adLogin').hidden=true;$('#adEdit').hidden=false;adMsg('')}
   catch(e){try{sessionStorage.removeItem('xin_admin')}catch(_){}adMsg(/fetch|network/i.test(e.message)?'連線失敗，請檢查網路後再試':e.message)}
 }
 $('#ad_loginBtn').addEventListener('click',login);
@@ -619,8 +633,9 @@ $('#ad_save').addEventListener('click',async()=>{
   const data={books:parseBooks(),currentBook:$('#ad_cur').value,nextBook:$('#ad_next').value,nextBookNote:$('#ad_nextnote').value.trim(),
     nextMeeting:{date:$('#ad_date').value,time:$('#ad_time').value.trim(),place:$('#ad_place').value.trim(),online:$('#ad_online').value.trim()},
     assignments:readAsg(),
+    members:MEM_LOADED?readMem():undefined,
     notices:$('#ad_notices').value.split('\n').map(t=>t.trim()).filter(Boolean).slice(0,10).map(t=>({text:t,at:old.get(t)||new Date().toISOString()}))};
-  try{const r=await api({action:'admin_save',password:$('#ad_pw').value,data});SITE=r.site||{};renderSite();fillEditor(SITE);adMsg('已儲存，成員重新整理網站就會看到。',true)}
+  try{const r=await api({action:'admin_save',password:$('#ad_pw').value,data});SITE=r.site||{};renderSite();fillEditor(SITE);if(r.members){fillMem(r.members);refreshMembers(r.members.map(x=>x.name))}adMsg('已儲存，成員重新整理網站就會看到。',true)}
   catch(e){adMsg(/fetch|network/i.test(e.message)?'連線失敗，請檢查網路後再試':e.message)}
   finally{btn.disabled=false}
 });
