@@ -105,6 +105,17 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
 #admin input[type=date]{font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 .asg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .asg .x{justify-self:end;align-self:end}
+.post{border-top:1px solid var(--line);padding:12px 0}
+.post:first-child{border-top:0}
+.post .who{font-size:13px;color:var(--muted)}
+.post .body{white-space:pre-wrap;margin-top:4px;line-height:1.75}
+.post .del{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0;margin-left:8px}
+details.rf{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.rf summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14.5px}
+.pform{display:flex;flex-direction:column;gap:10px;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.hero .meet .on{display:inline-block;background:#fff;color:#1f4c3e;font-weight:700;text-decoration:none;border-radius:999px;padding:3px 12px;font-size:13.5px}
+.tips{margin:8px 0 0;padding-left:1.2em}
+.tips li{margin:4px 0}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -120,7 +131,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
 </header>
 
 <nav class="tabs" aria-label="頁面導覽"><div class="wrap">
-  <a href="#about">讀書會</a><a href="#books">我們讀的書</a><a href="#flow">聚會流程</a><a href="#upload">上傳資料</a><a href="#materials">資料區</a><a href="#rulers">選書五把尺</a>
+  <a href="#about">讀書會</a><a href="#books">我們讀的書</a><a href="#picks">好書推薦</a><a href="#online">線上共學</a><a href="#flow">聚會流程</a><a href="#upload">上傳資料</a><a href="#materials">資料區</a><a href="#rulers">選書五把尺</a>
 </div></nav>
 
 <div class="wrap">
@@ -135,6 +146,22 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
     <h2>關於讀書會</h2>
     <p class="sub" id="cycleSub"></p>
     <p style="margin:0">一年聚會 4 次、每次 3 小時，一起精讀一本書。我們不只讀方法，更讀「心」：讀完能看見自己、連結彼此，再把一點點改變帶回教學現場與生活。</p>
+  </section>
+
+  <section class="panel" id="online">
+    <h2>線上共學</h2>
+    <p class="sub">實體聚會時同步開線上會議，不能到場的夥伴也能一起讀、一起對話。</p>
+    <div id="onlineBox"><div class="notice">主辦會在聚會前放上線上會議連結。</div></div>
+    <details style="margin-top:10px"><summary>實體＋線上同步怎麼進行</summary>
+      <ul class="tips">
+        <li><b>線上夥伴：</b>聚會開始前 5 分鐘按「加入線上共學」，先把麥克風關掉，要發言時再打開。</li>
+        <li><b>現場準備：</b>一台筆電開會議，全向麥克風放桌子中央，鏡頭拍到圍坐的大家；現場其他手機不要加入，避免回音。</li>
+        <li><b>線上關照員：</b>每次指定一位，看聊天室、提醒線上夥伴發言，轉述現場太小聲的話。</li>
+        <li><b>導讀：</b>簡報用「分享畫面」，線上夥伴才看得清楚；線上夥伴也可以自己分享畫面導讀。</li>
+        <li><b>對話輪流：</b>線上夥伴排固定順位（例如每輪第二位），避免被跳過。</li>
+        <li><b>會後：</b>線上夥伴也說一個行動承諾；要錄影或錄音，先問過所有人。</li>
+      </ul>
+    </details>
   </section>
 
   <section class="panel" id="duty" hidden>
@@ -157,6 +184,25 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
         <p class="quote">如果我「擁有」什麼，我就「是」什麼，那麼如果我失去了我所擁有的，我是誰？</p>
       </article>
     </div>
+  </section>
+
+  <section class="panel" id="picks">
+    <h2>好書推薦</h2>
+    <p class="sub">隨時推薦讓你心有所感的書，寫下推薦心得。選下一本書時，這裡就是候選書的來源。</p>
+    <details id="pickWrap"><summary class="btn ghost" style="display:inline-block">＋ 我要推薦一本書</summary>
+      <div class="pform" id="pickForm">
+        <div class="up-grid">
+          <label class="f">書名（必填）<input type="text" id="pk_title" maxlength="80"></label>
+          <label class="f">作者<input type="text" id="pk_author" maxlength="60"></label>
+        </div>
+        <label class="f">推薦心得（必填：哪裡打動你？讀完有什麼改變？）<textarea id="pk_note" maxlength="1000" style="min-height:120px"></textarea></label>
+        <label class="f">最打動我的一句話（選填）<input type="text" id="pk_quote" maxlength="200"></label>
+        <div class="up-grid" data-who="pk"></div>
+        <div class="row" style="justify-content:flex-end"><button class="btn" id="pk_send" type="button">送出推薦</button></div>
+        <div class="notice" id="pk_msg" hidden></div>
+      </div>
+    </details>
+    <div id="pickList" style="margin-top:12px"><div class="empty">還沒有人推薦，成為第一位推薦的人吧。</div></div>
   </section>
 
   <section class="panel" id="flow">
@@ -245,6 +291,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
         <label class="f">時間<input type="text" id="ad_time" placeholder="09:00–12:00"></label>
         <label class="f">地點<input type="text" id="ad_place" placeholder="例：忠孝國中"></label>
       </div>
+      <label class="f" style="margin-top:12px">線上共學連結（Google Meet 等，https 開頭；沒有就留空）<input type="url" id="ad_online" placeholder="https://meet.google.com/..."></label>
       <label class="f" style="margin-top:12px">重要通知（一行一則，最上面最新，最多 10 則；清空就不顯示）<textarea id="ad_notices" style="min-height:110px"></textarea></label>
       <div class="row" style="margin-top:14px;justify-content:space-between">
         <button class="btn ghost" id="ad_logout" type="button">登出</button>
@@ -284,7 +331,10 @@ const BLOCK=/\.(exe|bat|cmd|com|msi|scr|js|vbs|ps1|sh|apk|jar|dll|html?|svg)$/i;
 
 /* 頁首資訊 */
 const nm=C.nextMeeting||{};
-$('#meetLine').innerHTML=nm.date?`<span>下次聚會</span><b>${esc(fmt(nm.date))}</b><span>${esc(nm.time||'')}</span><span>${esc(nm.place||'')}</span>`:'<span>聚會日期另行公布</span>';
+function meetHTML(m){return m.date?`<span>下次聚會</span><b>${esc(fmt(m.date))}</b><span>${esc(m.time||'')}</span><span>${esc(m.place||'')}</span>${okUrl(m.online)?`<a class="on" href="${esc(m.online)}" target="_blank" rel="noopener">線上共學 ↗</a>`:''}`:'<span>聚會日期另行公布</span>'}
+function okUrl(u){return /^https:\/\/[^\s<>"']+$/.test(String(u||'').trim())}
+function renderOnline(m){$('#onlineBox').innerHTML=okUrl(m.online)?`<div class="row"><a class="btn" href="${esc(m.online)}" target="_blank" rel="noopener" style="text-decoration:none">加入線上共學 ↗</a><span class="mini">${m.date?esc(fmt(m.date))+' '+esc(m.time||''):''}　實體地點：${esc(m.place||'另行通知')}</span></div>`:'<div class="notice">主辦會在聚會前放上線上會議連結。</div>'}
+$('#meetLine').innerHTML=meetHTML(nm);renderOnline(nm);
 $('#cycleSub').textContent=(C.cycleName?C.cycleName+'・':'')+'心教育發展協會';
 $('#u_meet').innerHTML=(C.meetings.length?C.meetings:[nm.date||'']).map(d=>`<option value="${esc(d)}">${esc(d?fmt(d)+' 聚會':'不指定')}</option>`).join('')+'<option value="其他">其他／不指定</option>';
 $('#limitTxt').textContent=`可一次選多個檔案・單檔 ${C.maxMB}MB 以內・PDF、Word、PPT、圖片、影片都可以`;
@@ -426,7 +476,7 @@ let SITE={};
 const QUOTES={'擁有還是存在？':'如果我「擁有」什麼，我就「是」什麼，那麼如果我失去了我所擁有的，我是誰？'};
 function renderSite(){
   const m=SITE.nextMeeting||{};
-  if(m.date)$('#meetLine').innerHTML=`<span>下次聚會</span><b>${esc(fmt(m.date))}</b><span>${esc(m.time||'')}</span><span>${esc(m.place||'')}</span>`;
+  if(m.date){$('#meetLine').innerHTML=meetHTML(m);renderOnline(m)}
   const ns=SITE.notices||[];
   $('#notices').hidden=!ns.length;
   $('#noticeList').innerHTML=ns.map(n=>`<div class="nt">${esc(n.text)}${n.at?`<span class="mini">${esc(new Date(n.at).toLocaleDateString('zh-TW'))}</span>`:''}</div>`).join('');
@@ -438,7 +488,8 @@ function renderSite(){
       const note=b.title===SITE.nextBook&&SITE.nextBookNote?SITE.nextBookNote:'';
       return `<article class="book"><div class="row" style="justify-content:space-between"><div class="t">《${esc(b.title)}》</div>${tag}</div>
         ${b.author?`<div class="mini">${esc(b.author)}</div>`:''}${note?`<p style="margin:8px 0 0">${esc(note)}</p>`:''}
-        ${QUOTES[b.title]?`<p class="quote">${esc(QUOTES[b.title])}</p>`:''}</article>`}).join('');
+        ${QUOTES[b.title]?`<p class="quote">${esc(QUOTES[b.title])}</p>`:''}${reflHTML(b.title)}</article>`}).join('');
+    fillWho();
     const sel=$('#u_book'),keep=sel.value;
     sel.innerHTML=books.map(b=>`<option value="${esc(b.title)}">《${esc(b.title)}》</option>`).join('')+'<option value="">不屬於任何一本書</option>';
     sel.value=books.some(b=>b.title===keep)&&keep!==books[0].title?keep:(SITE.currentBook||books[0].title);
@@ -458,6 +509,57 @@ async function loadSite(){
 }
 loadSite();
 
+/* ---------- 好書推薦、心得分享 ---------- */
+let BOARD={picks:[],refls:[]};const OPEN=new Set();
+const myName=()=>{try{return localStorage.getItem('xin_name')||''}catch(e){return ''}};
+const myCode=()=>{try{return sessionStorage.getItem('xin_code')||''}catch(e){return ''}};
+const isAdmin=()=>{try{return !!sessionStorage.getItem('xin_admin')}catch(e){return false}};
+const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('zh-TW')};
+function whoHTML(k){return `<label class="f">你是誰<select class="w_name" data-k="${k}"><option value="">選你的名字</option></select></label><label class="f">個人上傳碼<input type="password" class="w_code" data-k="${k}" autocomplete="off" placeholder="主辦給你的上傳碼"></label>`}
+function fillWho(){document.querySelectorAll('[data-who]').forEach(el=>{if(!el.innerHTML.trim())el.innerHTML=whoHTML(el.dataset.who)});
+  document.querySelectorAll('.w_name').forEach(sel=>{if(sel.options.length>1)return;sel.innerHTML='<option value="">選你的名字</option>'+MEMBERS_LIST.map(n=>`<option>${esc(n)}</option>`).join('');sel.value=myName()});
+  document.querySelectorAll('.w_code').forEach(i=>{if(!i.value)i.value=myCode()})}
+function postHTML(x,kind){const mine=x.name&&x.name===myName();
+  return `<div class="post"><div class="who"><b>${esc(x.name)}</b>　${esc(when(x.at))}${x.where?'・'+esc(x.where):''}${mine||isAdmin()?`<button class="del" data-del="${esc(x.id)}" data-kind="${kind}" type="button">刪除</button>`:''}</div>`}
+function reflHTML(title){if(!ready)return '';const list=BOARD.refls.filter(r=>r.book===title);const k='rf'+Math.abs([...title].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7));
+  return `<details class="rf" data-book="${esc(title)}" ${OPEN.has(title)?'open':''}><summary>心得分享（${list.length}）</summary>
+    ${list.length?list.map(r=>postHTML(r,'refls')+`<div class="body">${esc(r.text)}</div></div>`).join(''):'<p class="mini" style="margin:8px 0 0">還沒有心得，寫下第一篇吧。</p>'}
+    <div class="pform"><label class="f">我的心得<textarea class="rf_text" maxlength="1500" placeholder="讀到這一段時，我想起……"></textarea></label>
+      <label class="f">讀到哪裡（選填）<input type="text" class="rf_where" maxlength="40" placeholder="例：第三章、p.85"></label>
+      <div class="up-grid" data-who="${k}"></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn rf_send" type="button">分享心得</button></div>
+      <div class="notice rf_msg" hidden></div></div></details>`}
+function renderPicks(){const L=BOARD.picks;$('#pickList').innerHTML=L.length?L.map(p=>`<article class="book" style="margin-top:10px"><div class="t">《${esc(p.title)}》</div>${p.author?`<div class="mini">${esc(p.author)}</div>`:''}
+  ${p.quote?`<p class="quote">${esc(p.quote)}</p>`:''}${postHTML(p,'picks').replace('<div class="post">','<div class="post" style="padding-bottom:0">')}<div class="body">${esc(p.note)}</div></div></article>`).join(''):'<div class="empty">還沒有人推薦，成為第一位推薦的人吧。</div>'}
+async function loadBoard(){if(!ready)return;
+  try{const r=await fetch(C.UPLOAD_URL.trim()+'?action=board&t='+Date.now()).then(x=>x.json());if(r.ok){BOARD={picks:r.picks||[],refls:r.refls||[]};renderPicks();if((SITE.books||[]).length)renderSite();else renderStaticRefl()}}catch(e){}}
+function renderStaticRefl(){document.querySelectorAll('#bookGrid .book').forEach(a=>{const t=(a.querySelector('.t')||{}).textContent||'';const title=t.replace(/^《|》$/g,'');a.querySelectorAll('details.rf').forEach(d=>d.remove());a.insertAdjacentHTML('beforeend',reflHTML(title))});fillWho()}
+function who(box){const n=box.querySelector('.w_name'),c=box.querySelector('.w_code');return{name:n?n.value:'',passcode:c?c.value.trim():''}}
+function remember(w){try{localStorage.setItem('xin_name',w.name);sessionStorage.setItem('xin_code',w.passcode)}catch(e){}}
+function boxMsg(el,t,ok){el.hidden=!t;el.textContent=t||'';el.className=el.className.replace(/ ok/g,'')+(ok?' ok':'')}
+$('#pk_send').addEventListener('click',async()=>{const box=$('#pickForm'),m=$('#pk_msg'),w=who(box);
+  const d={title:$('#pk_title').value.trim(),author:$('#pk_author').value.trim(),note:$('#pk_note').value.trim(),quote:$('#pk_quote').value.trim()};
+  if(!d.title||!d.note){boxMsg(m,'請填書名和推薦心得');return}if(!w.name||!w.passcode){boxMsg(m,'請選你的名字、填個人上傳碼');return}
+  const b=$('#pk_send');b.disabled=true;boxMsg(m,'送出中…',true);
+  try{await api({action:'pick_add',...w,...d});remember(w);['#pk_title','#pk_author','#pk_note','#pk_quote'].forEach(s=>$(s).value='');boxMsg(m,'推薦成功，謝謝你的分享！',true);await loadBoard()}
+  catch(e){boxMsg(m,/fetch|network/i.test(e.message)?'連線失敗，請檢查網路後再試':e.message)}finally{b.disabled=false}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('rf')){d.open?OPEN.add(d.dataset.book):OPEN.delete(d.dataset.book);if(d.open)fillWho()}},true);
+document.addEventListener('click',async e=>{
+  const s=e.target.closest('.rf_send');
+  if(s){const d=s.closest('details.rf'),m=d.querySelector('.rf_msg'),w=who(d),text=d.querySelector('.rf_text').value.trim();
+    if(!text){boxMsg(m,'請先寫下心得');return}if(!w.name||!w.passcode){boxMsg(m,'請選你的名字、填個人上傳碼');return}
+    s.disabled=true;boxMsg(m,'送出中…',true);
+    try{await api({action:'refl_add',...w,book:d.dataset.book,text,where:d.querySelector('.rf_where').value.trim()});remember(w);OPEN.add(d.dataset.book);await loadBoard()}
+    catch(er){boxMsg(m,/fetch|network/i.test(er.message)?'連線失敗，請檢查網路後再試':er.message);s.disabled=false}
+    return}
+  const x=e.target.closest('[data-del]');
+  if(x){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='再按一次確認刪除';return}
+    let pw='';try{pw=sessionStorage.getItem('xin_admin')||''}catch(_){}
+    const payload={action:'post_del',kind:x.dataset.kind,id:x.dataset.del};
+    if(pw)payload.password=pw;else{payload.name=myName();payload.passcode=myCode();if(!payload.passcode){x.textContent='請先在表單填上傳碼';return}}
+    try{await api(payload);await loadBoard()}catch(er){x.textContent=er.message}}
+});
+
 /* ---------- 主辦管理 ---------- */
 function adMsg(t,ok){const m=$('#adMsg');m.hidden=!t;m.textContent=t||'';m.className='notice'+(ok?' ok':'')}
 async function api(payload){
@@ -476,7 +578,7 @@ function fillEditor(st){
   $('#ad_books').value=(st.books||[]).map(b=>b.title+(b.author?'｜'+b.author:'')).join('\n');
   fillSelects(st.currentBook||'',st.nextBook||'');
   $('#ad_nextnote').value=st.nextBookNote||'';
-  const m=st.nextMeeting||{};$('#ad_date').value=m.date||'';$('#ad_time').value=m.time||'';$('#ad_place').value=m.place||'';
+  const m=st.nextMeeting||{};$('#ad_date').value=m.date||'';$('#ad_time').value=m.time||'';$('#ad_place').value=m.place||'';$('#ad_online').value=m.online||'';
   $('#ad_notices').value=(st.notices||[]).map(n=>n.text).join('\n');
   fillAsg(st.assignments||[]);
 }
@@ -515,7 +617,7 @@ $('#ad_save').addEventListener('click',async()=>{
   const btn=$('#ad_save');btn.disabled=true;adMsg('儲存中…',true);
   const old=new Map((SITE.notices||[]).map(n=>[n.text,n.at]));
   const data={books:parseBooks(),currentBook:$('#ad_cur').value,nextBook:$('#ad_next').value,nextBookNote:$('#ad_nextnote').value.trim(),
-    nextMeeting:{date:$('#ad_date').value,time:$('#ad_time').value.trim(),place:$('#ad_place').value.trim()},
+    nextMeeting:{date:$('#ad_date').value,time:$('#ad_time').value.trim(),place:$('#ad_place').value.trim(),online:$('#ad_online').value.trim()},
     assignments:readAsg(),
     notices:$('#ad_notices').value.split('\n').map(t=>t.trim()).filter(Boolean).slice(0,10).map(t=>({text:t,at:old.get(t)||new Date().toISOString()}))};
   try{const r=await api({action:'admin_save',password:$('#ad_pw').value,data});SITE=r.site||{};renderSite();fillEditor(SITE);adMsg('已儲存，成員重新整理網站就會看到。',true)}
@@ -523,6 +625,8 @@ $('#ad_save').addEventListener('click',async()=>{
   finally{btn.disabled=false}
 });
 renderList();
+MEMBERS_P.then(fillWho);
+loadBoard();
 })();
 </script>
 </body>
