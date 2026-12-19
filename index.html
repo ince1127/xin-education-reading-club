@@ -148,7 +148,11 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
     <p class="sub">正在讀、下一本和讀過的書都在這裡。</p>
     <div class="grid2" id="bookGrid">
       <article class="book">
-        <div class="row" style="justify-content:space-between"><div class="t">《擁有還是存在？》</div><span class="pill ok">已讀完</span></div>
+        <div class="row" style="justify-content:space-between"><div class="t">《當下的力量》</div><span class="pill ok">共讀中</span></div>
+        <div class="mini">艾克哈特．托勒</div>
+      </article>
+      <article class="book">
+        <div class="row" style="justify-content:space-between"><div class="t">《擁有還是存在？》</div><span class="pill">已讀完</span></div>
         <div class="mini">埃里希．佛洛姆</div>
         <p class="quote">如果我「擁有」什麼，我就「是」什麼，那麼如果我失去了我所擁有的，我是誰？</p>
       </article>
@@ -179,7 +183,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
     <form id="upForm" autocomplete="on" novalidate>
       <div class="up-grid">
         <label class="f">你是誰（必選）<select id="u_name" required><option value="">載入成員名單中…</option></select></label>
-        <label class="f">這份資料屬於哪一本書<select id="u_book"><option value="擁有還是存在？">《擁有還是存在？》</option></select></label>
+        <label class="f">這份資料屬於哪一本書<select id="u_book"><option value="當下的力量">《當下的力量》</option><option value="擁有還是存在？">《擁有還是存在？》</option></select></label>
         <label class="f">哪一次聚會<select id="u_meet"></select></label>
         <label class="f">資料類型<select id="u_kind">
           <option>導讀講義</option><option>簡報</option><option>心得分享</option><option>照片</option><option>延伸資料</option><option>其他</option>
@@ -225,7 +229,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
     </div>
     <div id="adEdit" hidden>
       <p class="sub">改完按最下面「儲存」，成員重新整理網站就會看到。</p>
-      <label class="f">書目清單（一行一本，格式：書名｜作者）<textarea id="ad_books" style="min-height:110px" placeholder="擁有還是存在？｜埃里希．佛洛姆"></textarea></label>
+      <label class="f">書目清單（一行一本，格式：書名｜作者）<textarea id="ad_books" style="min-height:110px" placeholder="當下的力量｜艾克哈特．托勒&#10;擁有還是存在？｜埃里希．佛洛姆"></textarea></label>
       <div class="up-grid" style="margin-top:12px">
         <label class="f">目前共讀（上傳時預設選這本）<select id="ad_cur"></select></label>
         <label class="f">下一本共讀（今天投票選出的書）<select id="ad_next"></select></label>
