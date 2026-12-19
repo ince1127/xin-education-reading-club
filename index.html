@@ -462,9 +462,15 @@ async function loadList(quiet){
   if(!code&&!apw){if(!quiet){$('#matList').innerHTML='<div class="empty">請先在「上傳我的資料」選名字並填個人上傳碼。</div>';$('#u_code').focus()}return}
   $('#matList').innerHTML='<div class="empty">載入中…</div>';
   try{
-    const r=apw?await api({action:'file_list',password:apw}).catch(e=>({ok:false,error:e.message})):await fetch(C.UPLOAD_URL.trim()+'?action=list&name='+encodeURIComponent(who)+'&passcode='+encodeURIComponent(code)).then(x=>x.json());
+    // 主辦登入時用管理密碼載入（可刪任何檔案）；上傳程式還是舊版或失敗時，改用成員名字＋上傳碼載入
+    let r=null,asAdmin=false,hint='';
+    if(apw){r=await api({action:'file_list',password:apw}).catch(e=>({ok:false,error:e.message}));asAdmin=!!r.ok;
+      if(!r.ok){hint='主辦刪除功能要等上傳程式更新成最新版才會出現。';r=null}}
+    if(!r){if(!code||!who)throw new Error((hint?hint+' ':'')+'請先在「上傳我的資料」選你的名字並填個人上傳碼，再按「輸入上傳碼後載入」。');
+      r=await fetch(C.UPLOAD_URL.trim()+'?action=list&name='+encodeURIComponent(who)+'&passcode='+encodeURIComponent(code)).then(x=>x.json())}
     if(!r.ok)throw new Error(r.error||'載入失敗');
-    LIST_WHO={admin:!!apw,name:who,code};
+    LIST_WHO={admin:asAdmin,name:who,code};
+    if(hint)setTimeout(()=>{$('#matList').insertAdjacentHTML('afterbegin',`<div class="notice" style="margin-bottom:8px">${esc(hint)}</div>`)},0);
     if(!r.files.length){$('#matList').innerHTML='<div class="empty">還沒有人上傳，當第一個分享的人吧！</div>';return}
     const groups={};r.files.forEach(f=>{(groups[f.book||'未分類']=groups[f.book||'未分類']||[]).push(f)});
     const order=Object.keys(groups).sort((x,y)=>(x===SITE.currentBook?-1:y===SITE.currentBook?1:x==='未分類'?1:y==='未分類'?-1:0));
@@ -472,7 +478,7 @@ async function loadList(quiet){
       <div style="min-width:0;flex:1"><div class="row" style="gap:6px"><b style="word-break:break-all">${esc(f.fileName)}</b>${f.kind?`<span class="pill">${esc(f.kind)}</span>`:''}</div>
       <div class="mini">${esc(f.name||'')}${f.meeting&&f.meeting!=='其他'?`・${esc(fmt(f.meeting))} 聚會`:''}・${esc(new Date(f.at).toLocaleDateString('zh-TW'))}</div>
       ${f.note?`<div style="font-size:14px;white-space:pre-wrap">${esc(f.note)}</div>`:''}
-      <div class="row" style="gap:12px">${f.url?`<a class="mini" href="${esc(f.url)}" target="_blank" rel="noopener">開啟檔案 ↗</a>`:''}${f.id&&(apw||f.name===who)?`<button class="del" type="button" data-fdel="${esc(f.id)}" data-fname="${esc(f.fileName)}">刪除</button>`:''}</div></div></div>`).join('')).join('');
+      <div class="row" style="gap:12px">${f.url?`<a class="mini" href="${esc(f.url)}" target="_blank" rel="noopener">開啟檔案 ↗</a>`:''}${f.id&&(asAdmin||f.name===who)?`<button class="del" type="button" data-fdel="${esc(f.id)}" data-fname="${esc(f.fileName)}">刪除</button>`:''}</div></div></div>`).join('')).join('');
   }catch(err){$('#matList').innerHTML=`<div class="empty">${esc(err.message)}</div>`}
 }
 $('#loadBtn').addEventListener('click',()=>loadList(false));
