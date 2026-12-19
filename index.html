@@ -109,7 +109,7 @@ footer{color:var(--muted);text-align:center;font-size:13px;margin-top:28px}
 .post:first-child{border-top:0}
 .post .who{font-size:13px;color:var(--muted)}
 .post .body{white-space:pre-wrap;margin-top:4px;line-height:1.75}
-.post .del{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0;margin-left:8px}
+#matList .del,.post .del{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0;margin-left:8px}
 details.rf{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
 details.rf summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14.5px}
 .pform{display:flex;flex-direction:column;gap:10px;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -457,12 +457,14 @@ $('#againBtn').addEventListener('click',()=>{queue=[];$('#u_note').value='';rend
 /* 資料區 */
 async function loadList(quiet){
   const code=$('#u_code').value.trim(),who=$('#u_name').value;
+  let apw='';try{apw=sessionStorage.getItem('xin_admin')||''}catch(e){}
   if(!ready){$('#matList').innerHTML='<div class="empty">資料區還在設定中。</div>';return}
-  if(!code){if(!quiet){$('#matList').innerHTML='<div class="empty">請先在「上傳我的資料」選名字並填個人上傳碼。</div>';$('#u_code').focus()}return}
+  if(!code&&!apw){if(!quiet){$('#matList').innerHTML='<div class="empty">請先在「上傳我的資料」選名字並填個人上傳碼。</div>';$('#u_code').focus()}return}
   $('#matList').innerHTML='<div class="empty">載入中…</div>';
   try{
-    const r=await fetch(C.UPLOAD_URL.trim()+'?action=list&name='+encodeURIComponent(who)+'&passcode='+encodeURIComponent(code)).then(x=>x.json());
+    const r=apw?await api({action:'file_list',password:apw}).catch(e=>({ok:false,error:e.message})):await fetch(C.UPLOAD_URL.trim()+'?action=list&name='+encodeURIComponent(who)+'&passcode='+encodeURIComponent(code)).then(x=>x.json());
     if(!r.ok)throw new Error(r.error||'載入失敗');
+    LIST_WHO={admin:!!apw,name:who,code};
     if(!r.files.length){$('#matList').innerHTML='<div class="empty">還沒有人上傳，當第一個分享的人吧！</div>';return}
     const groups={};r.files.forEach(f=>{(groups[f.book||'未分類']=groups[f.book||'未分類']||[]).push(f)});
     const order=Object.keys(groups).sort((x,y)=>(x===SITE.currentBook?-1:y===SITE.currentBook?1:x==='未分類'?1:y==='未分類'?-1:0));
@@ -470,10 +472,17 @@ async function loadList(quiet){
       <div style="min-width:0;flex:1"><div class="row" style="gap:6px"><b style="word-break:break-all">${esc(f.fileName)}</b>${f.kind?`<span class="pill">${esc(f.kind)}</span>`:''}</div>
       <div class="mini">${esc(f.name||'')}${f.meeting&&f.meeting!=='其他'?`・${esc(fmt(f.meeting))} 聚會`:''}・${esc(new Date(f.at).toLocaleDateString('zh-TW'))}</div>
       ${f.note?`<div style="font-size:14px;white-space:pre-wrap">${esc(f.note)}</div>`:''}
-      ${f.url?`<a class="mini" href="${esc(f.url)}" target="_blank" rel="noopener">開啟檔案 ↗</a>`:''}</div></div>`).join('')).join('');
+      <div class="row" style="gap:12px">${f.url?`<a class="mini" href="${esc(f.url)}" target="_blank" rel="noopener">開啟檔案 ↗</a>`:''}${f.id&&(apw||f.name===who)?`<button class="del" type="button" data-fdel="${esc(f.id)}" data-fname="${esc(f.fileName)}">刪除</button>`:''}</div></div></div>`).join('')).join('');
   }catch(err){$('#matList').innerHTML=`<div class="empty">${esc(err.message)}</div>`}
 }
 $('#loadBtn').addEventListener('click',()=>loadList(false));
+let LIST_WHO={};
+$('#matList').addEventListener('click',async e=>{const b=e.target.closest('[data-fdel]');if(!b)return;
+  if(!confirm(`確定刪除「${b.dataset.fname}」嗎？\n檔案會移到雲端硬碟的垃圾桶，30 天內可以救回。`))return;
+  b.disabled=true;b.textContent='刪除中…';
+  const p={action:'file_del',id:b.dataset.fdel};if(LIST_WHO.admin){try{p.password=sessionStorage.getItem('xin_admin')||''}catch(_){}}else{p.name=LIST_WHO.name;p.passcode=LIST_WHO.code}
+  try{await api(p);const row=b.closest('.mat');row.style.opacity='.4';b.textContent='已刪除';setTimeout(()=>loadList(true),600)}
+  catch(er){b.disabled=false;b.textContent=er.message}});
 
 /* ---------- 網站內容（主辦在管理頁更新） ---------- */
 let SITE={};
@@ -621,7 +630,7 @@ async function login(){
   adMsg('登入中…',true);
   try{const r=await api({action:'admin_login',password:pw});try{sessionStorage.setItem('xin_admin',pw)}catch(e){}
     await MEMBERS_P;
-    fillEditor(r.site||{});MEM_LOADED=Array.isArray(r.members);$('#memBox').hidden=!MEM_LOADED;fillMem(r.members||[]);$('#adLogin').hidden=true;$('#adEdit').hidden=false;adMsg('')}
+    fillEditor(r.site||{});MEM_LOADED=Array.isArray(r.members);loadList(true);$('#memBox').hidden=!MEM_LOADED;fillMem(r.members||[]);$('#adLogin').hidden=true;$('#adEdit').hidden=false;adMsg('')}
   catch(e){try{sessionStorage.removeItem('xin_admin')}catch(_){}adMsg(/fetch|network/i.test(e.message)?'連線失敗，請檢查網路後再試':e.message)}
 }
 $('#ad_loginBtn').addEventListener('click',login);
