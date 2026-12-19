@@ -9,7 +9,7 @@
 <meta name="description" content="心教育讀書會：由腦到心・分享　開放　互助　共好">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
 :root{
   --bg:#EFF2EE; --surface:#FFFFFF; --sunk:#E4E9E3; --ink:#1D2521; --muted:#5A6760; --line:#CFD7CF;
@@ -116,6 +116,81 @@ details.rf summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:
 .hero .meet .on{display:inline-block;background:#fff;color:#1f4c3e;font-weight:700;text-decoration:none;border-radius:999px;padding:3px 12px;font-size:13.5px}
 .tips{margin:8px 0 0;padding-left:1.2em}
 .tips li{margin:4px 0}
+
+/* ===== 有機自然風（Organic Biophilic）：參考 joshhu/uitest #42，配色、圓角、葉形與有機色塊 ===== */
+:root{
+  --bg:#F5F1E8; --surface:#FFFDF8; --sunk:#E8E0D0; --ink:#2F3A26; --muted:#5D6B4D; --line:#E0D8C8;
+  --accent:#5D6B4D; --accent-ink:#FFFFFF; --accent-soft:#D4E4C1; --deep:#3E4A32; --leaf:#8FBC8F; --sand:#C8B89E;
+  --warm:#8A5A2B; --warm-soft:#F1E4CC;
+  --f-body:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --r:1.5rem;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#1B2018; --surface:#232A1F; --sunk:#2C3427; --ink:#E9E6DA; --muted:#B5C0A6; --line:#36402F;
+  --accent:#A9C58F; --accent-ink:#1B2018; --accent-soft:#33402B; --deep:#2A3322; --leaf:#7FA77F; --sand:#6E6352;
+  --warm:#E2B467; --warm-soft:#3A301E}}
+.organic{border-radius:30% 70% 70% 30% / 30% 30% 70% 70%}
+.leaf{border-radius:5% 95% 10% 90% / 85% 15% 85% 15%}
+/* 頁首：深綠底＋有機色塊 */
+.hero{position:relative;overflow:hidden;background:var(--deep);border-radius:0 0 3rem 3rem;padding:56px 0 48px}
+@media (prefers-color-scheme: dark){.hero{background:var(--deep)}}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;border-radius:30% 70% 70% 30% / 30% 30% 70% 70%}
+.hero::before{width:320px;height:320px;right:-90px;top:-110px;background:var(--leaf);opacity:.28}
+.hero::after{width:220px;height:220px;left:-70px;bottom:-90px;background:#D4E4C1;opacity:.18;border-radius:5% 95% 10% 90% / 85% 15% 85% 15%}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,7.5vw,52px)}
+.hero .motto{display:inline-block;margin-top:10px;background:#D4E4C1;color:#3E4A32;border-radius:999px;padding:4px 16px;letter-spacing:.14em;opacity:1}
+.hero .meet{background:rgba(245,241,232,.12);border-color:rgba(212,228,193,.35)}
+.hero .cta .pri{background:#F5F1E8;color:#3E4A32}
+.hero .cta .pri:hover{background:#D4E4C1}
+.hero .cta .sec{border:2px solid rgba(212,228,193,.7)}
+.hero .meet .on{background:#8FBC8F;color:#2F3A26}
+/* 導覽：膠囊按鈕 */
+nav.tabs{background:rgba(245,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+@media (prefers-color-scheme: dark){nav.tabs{background:rgba(27,32,24,.92)}}
+nav.tabs .wrap{gap:6px;padding:8px 18px}
+nav.tabs a{border:0;border-radius:999px;padding:6px 14px;color:var(--muted)}
+nav.tabs a:hover{background:var(--accent-soft);color:var(--ink)}
+/* 區塊：大圓角、柔和陰影、角落有機色塊 */
+main{gap:24px;padding-top:28px}
+section.panel{position:relative;overflow:hidden;border:0;border-radius:2rem;padding:28px;box-shadow:0 1px 2px rgba(62,74,50,.06),0 8px 24px rgba(62,74,50,.06)}
+section.panel::before{content:"";position:absolute;width:140px;height:140px;right:-50px;top:-50px;background:var(--accent-soft);opacity:.55;border-radius:30% 70% 70% 30% / 30% 30% 70% 70%;pointer-events:none}
+section.panel > *{position:relative}
+h2{display:flex;align-items:center;gap:10px;color:var(--deep);font-size:25px}
+@media (prefers-color-scheme: dark){h2{color:var(--ink)}}
+h2::before{content:"";flex:0 0 22px;height:22px;background:var(--leaf);border-radius:5% 95% 10% 90% / 85% 15% 85% 15%}
+/* 書卡：大地色系輪替 */
+.book{border:0;border-radius:1.5rem;padding:20px;background:var(--sunk)}
+#bookGrid .book:nth-child(3n+2){background:var(--accent-soft)}
+#bookGrid .book:nth-child(3n+3){background:#E9DFCC}
+@media (prefers-color-scheme: dark){#bookGrid .book:nth-child(3n+3){background:#352F26}}
+#pickList .book{background:var(--bg)}
+.quote{border-left-color:var(--leaf)}
+.pill.ok{background:var(--deep);color:#F5F1E8}
+@media (prefers-color-scheme: dark){.pill.ok{background:var(--accent-soft);color:var(--accent)}}
+/* 按鈕與表單 */
+.btn{background:var(--accent);transition:background .15s}
+.btn:hover:not([disabled]){background:var(--deep)}
+@media (prefers-color-scheme: dark){.btn:hover:not([disabled]){background:#C2D9A8}}
+.btn.ghost{border:2px solid var(--accent);color:var(--accent);background:transparent}
+.btn.ghost:hover{background:var(--accent-soft)}
+input[type=text],input[type=password],input[type=url],input[type=date],select,textarea{border-radius:14px;background:var(--bg)}
+.drop{border-radius:1.5rem;border-color:var(--sand)}
+.drop .ic{border-radius:5% 95% 10% 90% / 85% 15% 85% 15%;background:var(--leaf)}
+.drop .ic svg{stroke:#FFFFFF}
+.files li,.empty,.notice,.pform,.asg{border-radius:1rem}
+.mat .ext,.files .ext{border-radius:30% 70% 70% 30% / 30% 30% 70% 70%;background:var(--accent-soft);color:var(--deep)}
+@media (prefers-color-scheme: dark){.mat .ext,.files .ext{color:var(--accent)}}
+/* 線上共學：深綠特色區 */
+#online{background:var(--deep);color:#F5F1E8}
+#online::before{background:var(--leaf);opacity:.25}
+#online h2{color:#F5F1E8}
+#online .sub,#online summary,#online .mini{color:#C8D4B8}
+#online .notice{background:rgba(245,241,232,.12);color:#F5F1E8}
+#online .btn{background:#8FBC8F;color:#2F3A26}
+#online .btn:hover{background:#D4E4C1}
+#online .tips li b{color:#D4E4C1}
+footer{padding-bottom:12px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
